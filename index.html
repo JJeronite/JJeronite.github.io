@@ -164,4 +164,43 @@
   </style>
 </head>
 <body>
-  <div class="bg" aria-
+  <div class="bg" aria-hidden="true"></div>
+
+  <main class="menu">
+    <div class="logo-wrap">
+      <h1 class="title">Jonis Block</h1>
+      <span class="splash" id="splash-text">Jetzt auf GitHub Pages!</span>
+    </div>
+
+    <nav class="stack" aria-label="Hauptmenü">
+      <a class="mc-btn" href="./pages/about.html">About me</a>
+      <a class="mc-btn" href="./pages/projekte.html">Projekte</a>
+      <a class="mc-btn" href="./pages/kategorien.html">Kategorien</a>
+
+      <div class="row split">
+        <a class="mc-btn" href="./pages/optionen.html#sprache" title="Sprache">🌐</a>
+        <a class="mc-btn" href="./pages/optionen.html">Optionen ...</a>
+        <a class="mc-btn" href="https://github.com" rel="noopener">GitHub</a>
+        <a class="mc-btn" href="./pages/optionen.html#info" title="Info">i</a>
+      </div>
+    </nav>
+  </main>
+
+  <footer class="footer">
+    <span>Jonis Block v1.0</span>
+    <span>GitHub Pages</span>
+  </footer>
+
+  <script>
+    const splashes = [
+      "Jetzt auf GitHub Pages!",
+      "100% Pixel!",
+      "Hallo Welt!",
+      "Schau dich um!",
+      "Ohne Mods!"
+    ];
+    document.getElementById("splash-text").textContent =
+      splashes[Math.floor(Math.random() * splashes.length)];
+  </script>
+</body>
+</html>
