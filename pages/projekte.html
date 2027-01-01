@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Projekte – Joni's Block</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/projekte.css" />
+  <style>
+    .filter-bar {
+      width: min(860px, 94vw);
+      margin: 20px auto 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .filter-bar .mc-btn {
+      height: 36px;
+      padding: 0 12px;
+      font-size: 0.75rem;
+    }
+
+    .filter-bar .mc-btn.active {
+      background: #7d869c;
+      color: #fff699;
+      box-shadow:
+        inset 0 3px 0 #aeb8d4,
+        inset 0 -3px 0 #4b5266;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 32px 16px;
+      color: #b8b8b8;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="page-header">
+    <h1 class="page-title" id="page-title">Projekte</h1>
+    <p class="page-subtitle" id="page-subtitle">Alle Projekte im Überblick</p>
+  </header>
+
+  <nav class="filter-bar" aria-label="Kategorien filtern">
+    <a class="mc-btn" data-kat="alle" href="./projekte.html">Alle</a>
+    <a class="mc-btn" data-kat="minecraft" href="./projekte.html?kat=minecraft">Minecraft</a>
+    <a class="mc-btn" data-kat="tastatur" href="./projekte.html?kat=tastatur">Tastatur</a>
+    <a class="mc-btn" data-kat="software" href="./projekte.html?kat=software">Software</a>
+    <a class="mc-btn" data-kat="dmxlampe" href="./projekte.html?kat=dmxlampe">DmxLampe</a>
+  </nav>
+
+  <main class="projects-wrap" id="projects-list"></main>
+
+  <footer class="page-footer">
+    <a class="mc-btn" href="./kategorien.html">← Kategorien</a>
+    <a class="mc-btn" href="../index.html">Hauptmenü</a>
+  </footer>
+
+  <script>
+    // 1. Anzeigenamen für die Kategorien
+    const KATEGORIE_NAMEN = {
+      minecraft: "Minecraft",
+      tastatur: "Tastatur",
+      software: "Software",
+      dmxlampe: "DmxLampe"
+    };
+
+    // 2. Hier trägst du deine Projekte ein und weist sie Kategorien zu:
+    //    kategorien: ["minecraft"] oder auch mehrere: ["software", "tastatur"]
+    const PROJEKTE = [
+      {
+        name: "Fuchs Panzer (Mechanisch)",
+        beschreibung: "Vordere Lenkung und eigenes Getriebe mit nach unten versetztem Endzahnrad.",
+        icon: "⚙️",
+        bild: "", // optional z. B. "../assets/fuchs.png"
+        kategorien: ["minecraft"],
+        tags: ["3D-Druck", "Mechanik"],
+        link: "#" // z. B. "./projekte/fuchs.html" oder GitHub-Link
+      },
+      {
+        name: "Game Gear C51 Fix",
+        beschreibung: "SMD-Kondensator (0805 100nF 50V X7R) getauscht und Mainboard gerettet.",
+        icon: "🔧",
+        bild: "",
+        kategorien: ["software"],
+        tags: ["Elektronik", "Löten"],
+        link: "#"
+      },
+      {
+        name: "Custom DMX-Lampe",
+        beschreibung: "Beispiel-Projekt für deine DMX-Steuerung und Beleuchtung.",
+        icon: "💡",
+        bild: "",
+        kategorien: ["dmxlampe"],
+        tags: ["DMX", "Hardware"],
+        link: "#"
+      },
+      {
+        name: "Tastatur-Mod",
+        beschreibung: "Beispiel-Projekt für deine Tastatur.",
+        icon: "⌨️",
+        bild: "",
+        kategorien: ["tastatur"],
+        tags: ["Tastatur", "Custom"],
+        link: "#"
+      }
+    ];
+
+    // 3. Aktuelle Kategorie aus der URL lesen (?kat=...)
+    const params = new URLSearchParams(window.location.search);
+    const aktiveKat = (params.get("kat") || "alle").toLowerCase();
+
+    // Überschrift & aktive Filter-Taste setzen
+    if (aktiveKat !== "alle" && KATEGORIE_NAMEN[aktiveKat]) {
+      document.getElementById("page-title").textContent = KATEGORIE_NAMEN[aktiveKat];
+      document.getElementById("page-subtitle").textContent =
+        "Projekte in der Kategorie " + KATEGORIE_NAMEN[aktiveKat];
+    }
+
+    document.querySelectorAll(".filter-bar .mc-btn").forEach((btn) => {
+      if (btn.dataset.kat === aktiveKat || (aktiveKat === "alle" && btn.dataset.kat === "alle")) {
+        btn.classList.add("active");
+      }
+    });
+
+    // 4. Projekte filtern und rendern
+    const gefiltert =
+      aktiveKat === "alle"
+        ? PROJEKTE
+        : PROJEKTE.filter((p) => p.kategorien.includes(aktiveKat));
+
+    const container = document.getElementById("projects-list");
+
+    if (gefiltert.length === 0) {
+      container.innerHTML = `<div class="empty-state">Noch keine Projekte in dieser Kategorie.</div>`;
+    } else {
+      container.innerHTML = gefiltert
+        .map((p) => {
+          const iconHtml = p.bild
+            ? `<img src="${p.bild}" alt="${p.name}" />`
+            : p.icon || "📦";
+          const tagsHtml = (p.tags || [])
+            .map((t) => `<span class="tag">${t}</span>`)
+            .join("");
+
+          return `
+            <article class="project-card">
+              <div class="project-icon">${iconHtml}</div>
+              <div class="project-info">
+                <h2 class="project-name">${p.name}</h2>
+                <p class="project-desc">${p.beschreibung}</p>
+                <div class="project-tags">${tagsHtml}</div>
+              </div>
+              <div class="project-actions">
+                <a class="mc-btn" href="${p.link}">Ansehen</a>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+  </script>
+</body>
+</html>
