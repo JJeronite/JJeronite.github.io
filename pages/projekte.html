@@ -7,10 +7,50 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../assets/projekte.css" />
   <style>
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      font-family: "Silkscreen", "Press Start 2P", ui-monospace, monospace;
+      color: #f2f2f2;
+      background-color: #1a1a1a;
+      background-image:
+        linear-gradient(rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0.82)),
+        url("../assets/1.png");
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      image-rendering: pixelated;
+    }
+
+    .page-header {
+      padding: 26px 20px 18px;
+      text-align: center;
+      background: rgba(16, 16, 16, 0.85);
+      border-bottom: 3px solid #141414;
+      box-shadow: 0 3px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .page-title {
+      margin: 0;
+      font-family: "Press Start 2P", "Silkscreen", monospace;
+      font-size: clamp(1.25rem, 3.5vw, 2.1rem);
+      color: #e6e6e6;
+      text-transform: uppercase;
+      text-shadow: 3px 3px 0 #1b1b1b;
+    }
+
+    .page-subtitle {
+      margin: 10px 0 0;
+      font-size: 0.82rem;
+      color: #b8b8b8;
+      text-shadow: 2px 2px 0 #141414;
+    }
+
     .filter-bar {
-      width: min(860px, 94vw);
+      width: min(880px, 94vw);
       margin: 20px auto 0;
       display: flex;
       flex-wrap: wrap;
@@ -18,152 +58,64 @@
       gap: 8px;
     }
 
-    .filter-bar .mc-btn {
-      height: 36px;
-      padding: 0 12px;
-      font-size: 0.75rem;
+    .mc-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 38px;
+      padding: 0 14px;
+      text-decoration: none;
+      color: #f2f2f2;
+      font-family: "Silkscreen", ui-monospace, monospace;
+      font-weight: 700;
+      font-size: 0.8rem;
+      background: #6e6e6e;
+      border: 2px solid #141414;
+      box-shadow:
+        inset 0 3px 0 #9e9e9e,
+        inset 0 -3px 0 #454545;
+      text-shadow: 2px 2px 0 #262626;
+      cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
     }
 
-    .filter-bar .mc-btn.active {
+    .mc-btn:hover,
+    .mc-btn:focus-visible,
+    .mc-btn.active {
       background: #7d869c;
       color: #fff699;
       box-shadow:
         inset 0 3px 0 #aeb8d4,
         inset 0 -3px 0 #4b5266;
+      outline: none;
     }
 
-    .empty-state {
-      text-align: center;
-      padding: 32px 16px;
-      color: #b8b8b8;
-      font-size: 0.9rem;
-    }
-  </style>
-</head>
-<body>
-  <header class="page-header">
-    <h1 class="page-title" id="page-title">Projekte</h1>
-    <p class="page-subtitle" id="page-subtitle">Alle Projekte im Überblick</p>
-  </header>
-
-  <nav class="filter-bar" aria-label="Kategorien filtern">
-    <a class="mc-btn" data-kat="alle" href="./projekte.html">Alle</a>
-    <a class="mc-btn" data-kat="minecraft" href="./projekte.html?kat=minecraft">Minecraft</a>
-    <a class="mc-btn" data-kat="tastatur" href="./projekte.html?kat=tastatur">Tastatur</a>
-    <a class="mc-btn" data-kat="software" href="./projekte.html?kat=software">Software</a>
-    <a class="mc-btn" data-kat="dmxlampe" href="./projekte.html?kat=dmxlampe">DmxLampe</a>
-  </nav>
-
-  <main class="projects-wrap" id="projects-list"></main>
-
-  <footer class="page-footer">
-    <a class="mc-btn" href="./kategorien.html">← Kategorien</a>
-    <a class="mc-btn" href="../index.html">Hauptmenü</a>
-  </footer>
-
-  <script>
-    // 1. Anzeigenamen für die Kategorien
-    const KATEGORIE_NAMEN = {
-      minecraft: "Minecraft",
-      tastatur: "Tastatur",
-      software: "Software",
-      dmxlampe: "DmxLampe"
-    };
-
-    // 2. Hier trägst du deine Projekte ein und weist sie Kategorien zu:
-    //    kategorien: ["minecraft"] oder auch mehrere: ["software", "tastatur"]
-    const PROJEKTE = [
-      {
-        name: "Fuchs Panzer (Mechanisch)",
-        beschreibung: "Vordere Lenkung und eigenes Getriebe mit nach unten versetztem Endzahnrad.",
-        icon: "⚙️",
-        bild: "", // optional z. B. "../assets/fuchs.png"
-        kategorien: ["minecraft"],
-        tags: ["3D-Druck", "Mechanik"],
-        link: "#" // z. B. "./projekte/fuchs.html" oder GitHub-Link
-      },
-      {
-        name: "Game Gear C51 Fix",
-        beschreibung: "SMD-Kondensator (0805 100nF 50V X7R) getauscht und Mainboard gerettet.",
-        icon: "🔧",
-        bild: "",
-        kategorien: ["software"],
-        tags: ["Elektronik", "Löten"],
-        link: "#"
-      },
-      {
-        name: "Custom DMX-Lampe",
-        beschreibung: "Beispiel-Projekt für deine DMX-Steuerung und Beleuchtung.",
-        icon: "💡",
-        bild: "",
-        kategorien: ["dmxlampe"],
-        tags: ["DMX", "Hardware"],
-        link: "#"
-      },
-      {
-        name: "Tastatur-Mod",
-        beschreibung: "Beispiel-Projekt für deine Tastatur.",
-        icon: "⌨️",
-        bild: "",
-        kategorien: ["tastatur"],
-        tags: ["Tastatur", "Custom"],
-        link: "#"
-      }
-    ];
-
-    // 3. Aktuelle Kategorie aus der URL lesen (?kat=...)
-    const params = new URLSearchParams(window.location.search);
-    const aktiveKat = (params.get("kat") || "alle").toLowerCase();
-
-    // Überschrift & aktive Filter-Taste setzen
-    if (aktiveKat !== "alle" && KATEGORIE_NAMEN[aktiveKat]) {
-      document.getElementById("page-title").textContent = KATEGORIE_NAMEN[aktiveKat];
-      document.getElementById("page-subtitle").textContent =
-        "Projekte in der Kategorie " + KATEGORIE_NAMEN[aktiveKat];
+    .mc-btn:active {
+      box-shadow: inset 0 3px 0 #3f3f3f;
+      transform: translateY(1px);
     }
 
-    document.querySelectorAll(".filter-bar .mc-btn").forEach((btn) => {
-      if (btn.dataset.kat === aktiveKat || (aktiveKat === "alle" && btn.dataset.kat === "alle")) {
-        btn.classList.add("active");
-      }
-    });
-
-    // 4. Projekte filtern und rendern
-    const gefiltert =
-      aktiveKat === "alle"
-        ? PROJEKTE
-        : PROJEKTE.filter((p) => p.kategorien.includes(aktiveKat));
-
-    const container = document.getElementById("projects-list");
-
-    if (gefiltert.length === 0) {
-      container.innerHTML = `<div class="empty-state">Noch keine Projekte in dieser Kategorie.</div>`;
-    } else {
-      container.innerHTML = gefiltert
-        .map((p) => {
-          const iconHtml = p.bild
-            ? `<img src="${p.bild}" alt="${p.name}" />`
-            : p.icon || "📦";
-          const tagsHtml = (p.tags || [])
-            .map((t) => `<span class="tag">${t}</span>`)
-            .join("");
-
-          return `
-            <article class="project-card">
-              <div class="project-icon">${iconHtml}</div>
-              <div class="project-info">
-                <h2 class="project-name">${p.name}</h2>
-                <p class="project-desc">${p.beschreibung}</p>
-                <div class="project-tags">${tagsHtml}</div>
-              </div>
-              <div class="project-actions">
-                <a class="mc-btn" href="${p.link}">Ansehen</a>
-              </div>
-            </article>
-          `;
-        })
-        .join("");
+    .projects-wrap {
+      width: min(880px, 94vw);
+      margin: 18px auto 104px;
+      padding: 16px;
+      background: rgba(0, 0, 0, 0.62);
+      border: 2px solid #0e0e0e;
+      box-shadow:
+        inset 0 2px 0 rgba(255, 255, 255, 0.08),
+        inset 0 -2px 0 rgba(0, 0, 0, 0.65);
+      display: grid;
+      gap: 14px;
     }
-  </script>
-</body>
-</html>
+
+    .project-card {
+      display: grid;
+      grid-template-columns: 76px 1fr auto;
+      align-items: center;
+      gap: 16px;
+      padding: 14px;
+      background: rgba(42, 42, 42, 0.9);
+      border: 2px solid #141414;
+      box-shadow:
+        inset 0 2px 0 #666
