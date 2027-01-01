@@ -113,4 +113,99 @@
     }
 
     .mc-btn {
-      display
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 44px;
+      padding: 0 14px;
+      text-decoration: none;
+      color: #f2f2f2;
+      font-family: "Silkscreen", ui-monospace, monospace;
+      font-weight: 700;
+      font-size: 0.95rem;
+      background: #6e6e6e;
+      border: 2px solid #141414;
+      box-shadow:
+        inset 0 3px 0 #9e9e9e,
+        inset 0 -3px 0 #454545;
+      text-shadow: 2px 2px 0 #262626;
+      user-select: none;
+    }
+
+    .mc-btn:hover,
+    .mc-btn:focus-visible {
+      background: #7d869c;
+      color: #fff699;
+      box-shadow:
+        inset 0 3px 0 #aeb8d4,
+        inset 0 -3px 0 #4b5266;
+      outline: none;
+    }
+
+    .mc-btn:active {
+      box-shadow: inset 0 3px 0 #3f3f3f;
+      transform: translateY(1px);
+    }
+
+    .footer {
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: 10px;
+      z-index: 1;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      text-shadow: 2px 2px 0 #1c1c1c;
+      pointer-events: none;
+    }
+
+    @media (max-width: 520px) {
+      .splash {
+        right: 4px;
+        bottom: -24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg" aria-hidden="true"></div>
+
+  <main class="menu">
+    <div class="logo-wrap">
+      <h1 class="title">Jonis Block</h1>
+      <span class="splash" id="splash-text">Jetzt auf GitHub Pages!</span>
+    </div>
+
+    <nav class="stack" aria-label="Hauptmenü">
+      <a class="mc-btn" href="./pages/einzelspieler.html">Einzelspieler</a>
+      <a class="mc-btn" href="./pages/mehrspieler.html">Mehrspieler</a>
+      <a class="mc-btn" href="./pages/realms.html">Projekte / Realms</a>
+
+      <div class="row split">
+        <a class="mc-btn" href="./pages/optionen.html#sprache" title="Sprache">🌐</a>
+        <a class="mc-btn" href="./pages/optionen.html">Optionen ...</a>
+        <a class="mc-btn" href="https://github.com" rel="noopener">GitHub</a>
+        <a class="mc-btn" href="./pages/optionen.html#info" title="Info">i</a>
+      </div>
+    </nav>
+  </main>
+
+  <footer class="footer">
+    <span>Jonis Block v1.0</span>
+    <span>GitHub Pages</span>
+  </footer>
+
+  <script>
+    const splashes = [
+      "Jetzt auf GitHub Pages!",
+      "100% Pixel!",
+      "Hallo Welt!",
+      "Schau dich um!",
+      "Ohne Mods!"
+    ];
+    document.getElementById("splash-text").textContent =
+      splashes[Math.floor(Math.random() * splashes.length)];
+  </script>
+</body>
+</html>
