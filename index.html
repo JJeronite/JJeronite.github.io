@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Jonis Block</title>
+  <title>Joni's Block</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
@@ -34,12 +34,12 @@
       align-items: center;
       justify-content: center;
       gap: 10px;
-      padding: 24px;
+      padding: 24px 24px 16vh; /* schiebt das ganze Menü ein Stück nach oben */
     }
 
     .logo-wrap {
       position: relative;
-      margin: 0 0 38px;
+      margin: 0 0 34px;
       display: inline-flex;
       flex-direction: column;
       align-items: center;
@@ -50,7 +50,8 @@
       font-family: "Press Start 2P", "Silkscreen", monospace;
       font-size: clamp(1.9rem, 5.2vw, 3.8rem);
       line-height: 1.15;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.02em;
+      word-spacing: -0.25em; /* kleinerer Abstand zwischen Joni's und Block */
       text-transform: uppercase;
       text-align: center;
       color: #c6c6c6;
@@ -69,8 +70,8 @@
 
     .splash {
       position: absolute;
-      right: -28px;
-      bottom: -14px;
+      right: -18px;
+      bottom: -18px;
       font-family: "Silkscreen", monospace;
       font-size: clamp(0.75rem, 1.8vw, 1.05rem);
       font-weight: 700;
@@ -79,7 +80,7 @@
       white-space: nowrap;
       pointer-events: none;
       user-select: none;
-      transform: rotate(-16deg);
+      transform: rotate(-16deg) translateX(22%); /* sitzt sauber rechts neben dem Logo */
       animation: mc-splash 0.75s ease-in-out infinite alternate;
     }
 
@@ -89,8 +90,8 @@
     }
 
     @keyframes mc-splash {
-      from { transform: rotate(-16deg) scale(1); }
-      to   { transform: rotate(-16deg) scale(1.09); }
+      from { transform: rotate(-16deg) translateX(22%) scale(1); }
+      to   { transform: rotate(-16deg) translateX(22%) scale(1.09); }
     }
 
     .stack {
@@ -159,6 +160,11 @@
       .splash {
         right: 4px;
         bottom: -24px;
+        transform: rotate(-12deg) translateX(0);
+      }
+      @keyframes mc-splash {
+        from { transform: rotate(-12deg) translateX(0) scale(1); }
+        to   { transform: rotate(-12deg) translateX(0) scale(1.09); }
       }
     }
   </style>
@@ -168,7 +174,7 @@
 
   <main class="menu">
     <div class="logo-wrap">
-      <h1 class="title">Jonis Block</h1>
+      <h1 class="title">Joni's Block</h1>
       <span class="splash" id="splash-text">Jetzt auf GitHub Pages!</span>
     </div>
 
@@ -187,7 +193,7 @@
   </main>
 
   <footer class="footer">
-    <span>Jonis Block v1.0</span>
+    <span>Joni's Block v1.0</span>
     <span>GitHub Pages</span>
   </footer>
 
